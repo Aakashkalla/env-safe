@@ -9,6 +9,12 @@ const schema = {
     }
 }
 
+const stringSchema = {
+    DATABASE_URL : {
+        type : "string"
+    }
+}
+
 afterEach(()=>{
     if(originalPort===undefined){
         delete process.env.PORT;
@@ -44,4 +50,12 @@ test("throws when required environment variable is missing", () =>{
 test("treats empty string as missing environment variable", ()=>{
     process.env.PORT = "";
     expect(()=>validateEnv(schema)).toThrow("Missing required environment variable: PORT")
+})
+
+test("parses a valid string environment variable", () =>{
+    process.env.DATABASE_URL = "postgres://localhost";
+    const result = validateEnv(stringSchema)
+    expect(result).toEqual({
+        DATABASE_URL : "postgres://localhost"
+    });
 })
