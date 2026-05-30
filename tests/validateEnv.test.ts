@@ -2,6 +2,8 @@ import {test, expect, afterEach} from "vitest";
 import { validateEnv } from "../src/index.js";
 
 const originalPort = process.env.PORT;
+const originalDatabaseUrl = process.env.DATABASE_URL;
+const originalDebug = process.env.DEBUG;
 
 const schema = {
     PORT : {
@@ -15,11 +17,29 @@ const stringSchema = {
     }
 }
 
+const booleanSchema = {
+    DEBUG : {
+        type : "boolean"
+    }
+}
+
 afterEach(()=>{
     if(originalPort===undefined){
         delete process.env.PORT;
     }else{
         process.env.PORT = originalPort;
+    }
+
+    if(originalDatabaseUrl===undefined){
+        delete process.env.DATABASE_URL;
+    }else{
+        process.env.DATABASE_URL = originalDatabaseUrl;
+    }
+
+    if(originalDebug===undefined){
+        delete process.env.DEBUG
+    }else{
+        process.env.DEBUG = originalDebug
     }
 })
 
@@ -58,4 +78,34 @@ test("parses a valid string environment variable", () =>{
     expect(result).toEqual({
         DATABASE_URL : "postgres://localhost"
     });
+})
+
+test("parses true boolean environment variable", ()=>{
+    process.env.DEBUG = "true";
+    const result = validateEnv(booleanSchema);
+    expect(result).toEqual({
+        DEBUG : true
+    })
+})
+
+test("parses false boolean environment variable", ()=>{
+    process.env.DEBUG = "false";
+    const result = validateEnv(booleanSchema);
+    expect(result).toEqual({
+        DEBUG : false
+    })
+})
+
+test("throws when boolean environment variable contains invalid values", ()=>{
+    const invalidValues = ["yes", "no", "1", "0"];
+
+    for (const value of invalidValues){
+        process.env.DEBUG = value;
+
+        expect(()=>validateEnv(booleanSchema)).toThrow(
+            `Invalid environment variable: DEBUG
+Expected type: boolean
+Received: ${value}`
+        )
+    }
 })
