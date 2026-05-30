@@ -1,12 +1,12 @@
 {
   "name": "env-armor",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-  "build": "tsup src/index.ts",
-  "dev": "tsup src/index.ts --watch",
-  "test": "vitest"
+    "build": "tsup src/index.ts",
+    "dev": "tsup src/index.ts --watch",
+    "test": "vitest"
   },
   "keywords": [],
   "author": "",
