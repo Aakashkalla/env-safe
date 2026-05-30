@@ -1,6 +1,6 @@
 {
   "name": "env-armor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -24,10 +24,10 @@
     "typescript": "^6.0.3",
     "vitest": "^4.1.7"
   },
-  "exports" : {
-    "." : {
-      "import" : "./dist/index.js",
-      "require" : "./dist/index.cjs"
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     }
   }
 }
