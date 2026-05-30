@@ -16,10 +16,22 @@ test("parse a valid number environment variable", ()=>{
 })
 
 test("throws when number environment variable contains invalid data", ()=>{
-    process.env.PORT = "hello"
+    process.env.PORT = "hello";
     expect(()=> validateEnv(schema)).
     toThrow(
 `Invalid environment variable: PORT
 Expected type: number
 Received: hello`)
+})
+
+test("throws when required environment variable is missing", () =>{
+    delete process.env.PORT;
+    expect(()=> validateEnv(schema)).toThrow(
+        "Missing required environment variable: PORT"
+    );
+})
+
+test("treats empty string as missing environment variable", ()=>{
+    process.env.PORT = "";
+    expect(()=>validateEnv(schema)).toThrow("Missing required environment variable: PORT")
 })

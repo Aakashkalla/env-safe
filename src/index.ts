@@ -2,6 +2,9 @@ export function validateEnv(schema : any) {
     const result : any = {};
     for(const key in schema){
         const value = process.env[key];
+        if(value === undefined || value === ""){
+            throw new Error(`Missing required environment variable: ${key}`)
+        }
         if(schema[key].type === "number"){
             const convertedValue = Number(value);
             if(Number.isNaN(convertedValue)){
