@@ -23,6 +23,12 @@ const booleanSchema = {
     }
 }
 
+const enumSchema = {
+    NODE_ENV : {
+        enum : ["development", "production", "test"]
+    }
+};
+
 afterEach(()=>{
     if(originalPort===undefined){
         delete process.env.PORT;
@@ -108,4 +114,21 @@ Expected type: boolean
 Received: ${value}`
         )
     }
+})
+
+test("parses a valid enum environment variable",()=>{
+    process.env.NODE_ENV = "development";
+    const result = validateEnv(enumSchema);
+    expect(result).toEqual({
+        NODE_ENV : "development"
+    })
+})
+
+test("throws when enum environment variable contains invalid data", ()=>{
+    process.env.NODE_ENV = "staging";
+    expect(()=> validateEnv(enumSchema)).toThrow(
+        `Invalid environment variable: NODE_ENV
+Expected one of: development,production,test
+Received: ${process.env.NODE_ENV}`
+    )
 })

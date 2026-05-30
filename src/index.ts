@@ -5,6 +5,17 @@ export function validateEnv(schema : any) {
         if(value === undefined || value === ""){
             throw new Error(`Missing required environment variable: ${key}`)
         }
+        if(schema[key].enum){
+            const allowedValues = schema[key].enum;
+            if(!allowedValues.includes(value)){
+                throw new Error(
+            `Invalid environment variable: ${key}
+Expected one of: ${schema[key].enum}
+Received: ${value}`
+                )
+            }
+            result[key] = value;
+        }
         if(schema[key].type==="boolean"){
             if(value !== "true" && value !== "false"){
                 throw new Error(
