@@ -2,12 +2,18 @@
   "name": "env-armor",
   "version": "0.1.0",
   "description": "",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
   "scripts": {
-    "build": "tsup src/index.ts",
+    "build": "tsup src/index.ts --format cjs,esm",
     "dev": "tsup src/index.ts --watch",
     "test": "vitest"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "keywords": [],
   "author": "",
   "license": "MIT",
@@ -17,5 +23,11 @@
     "tsup": "^8.5.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.7"
+  },
+  "exports" : {
+    "." : {
+      "import" : "./dist/index.js",
+      "require" : "./dist/index.cjs"
+    }
   }
 }
