@@ -1,11 +1,21 @@
-import {test, expect} from "vitest";
+import {test, expect, afterEach} from "vitest";
 import { validateEnv } from "../src/index.js";
+
+const originalPort = process.env.PORT;
 
 const schema = {
     PORT : {
         type : "number"
     }
 }
+
+afterEach(()=>{
+    if(originalPort===undefined){
+        delete process.env.PORT;
+    }else{
+        process.env.PORT = originalPort;
+    }
+})
 
 test("parse a valid number environment variable", ()=>{
     process.env.PORT = "3000";
