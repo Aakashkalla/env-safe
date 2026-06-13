@@ -164,3 +164,37 @@ Expected type: number
 Received: hello`
     );
 });
+
+test("uses default value when environment variable is missing", () => {
+  delete process.env.PORT;
+
+  const schema = {
+    PORT: {
+      type: "number",
+      default : 3000
+    }
+  }
+
+  const result = validateEnv(schema);
+
+  expect(result).toEqual({
+    PORT : 3000
+  })
+})
+
+test("environment variable overrides default value", () => {
+  process.env.PORT = "5000";
+
+  const schema = {
+    PORT: {
+      type: "number",
+      default : 3000 
+    }
+  }
+
+  const result = validateEnv(schema);
+
+  expect(result).toEqual({
+    PORT : 5000
+  })
+})
