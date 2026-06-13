@@ -1,9 +1,10 @@
 export function validateEnv(schema : any) {
     const result : any = {};
     for(const key in schema){
-        const value = process.env[key];
+      const value = process.env[key];
+        if (schema[key].optional && (value===undefined || value==="")) continue;
         if(value === undefined || value === ""){
-            throw new Error(`Missing required environment variable: ${key}`)
+          throw new Error(`Missing required environment variable: ${key}`)
         }
         if(schema[key].enum){
             const allowedValues = schema[key].enum;
